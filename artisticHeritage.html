@@ -78,9 +78,6 @@ h2{font:900 clamp(1.4rem,3.4vw,1.8rem)/1.3 var(--serif);margin-bottom:6px;color:
 .score span{display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center}
 .note{font-size:.88rem;color:var(--muted);margin-top:10px}
 
-.formbox{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.formbox iframe{display:block;width:100%;height:1500px;border:0}
-@media(max-width:600px){.formbox iframe{height:1900px}}
 .steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .steps .card{border-top:4px solid var(--sea)}
 .contact{display:flex;flex-wrap:wrap;gap:14px}
@@ -195,8 +192,8 @@ footer{padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.88rem
 <section id="register"><div class="wrap">
 <h2>線上報名</h2>
 <p class="lead">初審採線上報名，請備妥作品高解析度圖檔（1～3 張）、作品說明（100 字內）與畢業屆別。報名截止：116 年 2 月 14 日。</p>
-<div class="formbox"><iframe id="form" title="校友美展線上報名表單" loading="lazy">您的瀏覽器無法顯示表單，請改用下方連結。</iframe></div>
-<p class="note">表單顯示不完整或想用全螢幕填寫？<a id="formlink" target="_blank" rel="noopener">在新分頁開啟報名表單</a></p>
+<div class="btns" style="margin-top:0"><a class="btn" id="formlink" target="_blank" rel="noopener">前往線上報名表單</a></div>
+<p class="note">按鈕會在新分頁開啟 Google 表單。</p>
 </div></section>
 
 <section id="support"><div class="wrap">
@@ -229,7 +226,6 @@ var REGISTER_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeLwxzGixHMc2caUDDI
   if(REGISTER_URL){r.href=REGISTER_URL;r.removeAttribute('aria-disabled');}
   else{r.textContent='報名表單即將公布';}
   if(REGISTER_URL){
-    document.getElementById('form').src=REGISTER_URL+(REGISTER_URL.indexOf('?')<0?'?':'&')+'embedded=true';
     document.getElementById('formlink').href=REGISTER_URL;
   }else{
     document.getElementById('register').style.display='none';
