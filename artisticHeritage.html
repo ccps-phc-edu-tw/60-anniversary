@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>甲子中正・藝脈相承</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14283D;--sea:#1F6F78;--glass:#5FA8A0;--gold:#C8A24A;--paper:#F5F6F3;--card:#fff;--line:#D9DEDA;--text:#1B2430;--muted:#566270;
+--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F1B29;--card:#17283A;--line:#2B3F55;--text:#E8EDF1;--muted:#A6B3BF;--sea:#6CC1C9;--glass:#8CC5BE}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+/* 單一捲動容器：body 自己捲動，頁面不再額外撐高，避免雙重捲軸 */
+body{overflow-x:hidden;overflow-y:auto;background:var(--paper);color:var(--text);font:400 16px/1.8 var(--sans);scrollbar-width:thin;scrollbar-color:var(--glass) transparent;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:clamp(36px,7vw,72px) 0 clamp(32px,5vw,52px)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.hero .wrap{position:relative;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:end}
+.hero small{display:block;color:var(--glass);font-size:.95rem;letter-spacing:.08em}
+h1{font:900 clamp(2.2rem,7vw,4rem)/1.15 var(--serif);margin:10px 0 12px;letter-spacing:.04em}
+.sub{font:600 clamp(1.05rem,2.6vw,1.35rem)/1.5 var(--serif);color:#E9EEF2}
+.facts{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:18px 20px;display:grid;gap:12px}
+.facts b{display:block;color:var(--gold);font-size:.85rem;font-weight:500}
+.facts span{font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:#14283D;font-size:.95rem}
+.btn.alt{background:transparent;color:#fff}
+.btn[aria-disabled="true"]{opacity:.65;cursor:not-allowed;pointer-events:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:.92rem;color:var(--muted);font-weight:500}
+nav a:hover,nav a.on{background:var(--ink);color:#fff}
+
+section{padding:clamp(30px,5vw,52px) 0;scroll-margin-top:52px}
+section+section{border-top:1px solid var(--line)}
+h2{font:900 clamp(1.4rem,3.4vw,1.8rem)/1.3 var(--serif);margin-bottom:6px;color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#fff}}
+.lead{color:var(--muted);margin-bottom:22px;max-width:60ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card h3{font:600 1.1rem/1.4 var(--serif);margin-bottom:6px;color:var(--sea)}
+.card p,.card li{font-size:.97rem}
+.card li{padding-left:1em;text-indent:-1em;margin-top:4px}
+.card li::before{content:"・"}
+.big{font:900 2.2rem/1.1 var(--serif);color:var(--sea)}
+.big small{font:500 .9rem var(--sans);color:var(--muted);margin-left:4px}
+
+/* timeline */
+.tl{position:relative;display:grid;gap:0;margin-left:6px}
+.tl li{position:relative;padding:0 0 22px 28px;border-left:2px solid var(--line)}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--sea)}
+.tl li.key::before{background:var(--gold);border-color:var(--gold)}
+.tl b{display:block;font-family:var(--serif);font-size:1.05rem}
+.tl em{font-style:normal;color:var(--muted);font-size:.9rem}
+
+/* 脈：屆別名額 */
+.vein{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,26px)}
+.ticks{display:flex;gap:3px;height:46px;align-items:flex-end}
+.ticks i{flex:1;border-radius:2px 2px 0 0;min-width:3px}
+.era{display:flex;gap:3px;margin-top:6px}
+.era div{padding:8px 4px 0;border-top:4px solid;font-size:.88rem;line-height:1.5;min-width:0}
+.era b{display:block;font:900 1.5rem/1.2 var(--serif)}
+.e1{--c:#1F6F78}.e2{--c:#5FA8A0}.e3{--c:#C8A24A}
+.era div{border-color:var(--c)}.era b{color:var(--c)}
+.score{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0 6px;font-size:.88rem;font-weight:700;color:#fff}
+.score span{display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center}
+.note{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+.formbox{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.formbox iframe{display:block;width:100%;height:1500px;border:0}
+@media(max-width:600px){.formbox iframe{height:1900px}}
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.steps .card{border-top:4px solid var(--sea)}
+.contact{display:flex;flex-wrap:wrap;gap:14px}
+.contact a{flex:1 1 240px;background:var(--ink);color:#fff;text-decoration:none;border-radius:10px;padding:16px 20px}
+.contact b{display:block;color:var(--gold);font-size:.88rem;font-weight:500}
+.contact span{font:600 1.15rem var(--serif)}
+footer{padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+@media(max-width:520px){.era div{font-size:.78rem}.era b{font-size:1.15rem}.score{font-size:.78rem}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#5FA8A0" stroke-width="1.2">
+<path d="M0 220C120 160 200 260 330 200S560 90 800 150"/><path d="M0 250C140 190 220 290 350 230S580 120 800 180"/><path d="M0 190C100 130 190 230 310 170S540 60 800 120"/><path d="M0 280C160 220 240 320 370 260S600 150 800 210"/><path d="M0 160C90 100 180 200 290 140S520 30 800 90" stroke="#C8A24A"/>
+</svg>
+<div class="wrap">
+<div>
+<small>澎湖縣馬公市中正國民小學　創校 60 週年校慶系列活動</small>
+<h1>甲子中正・藝脈相承</h1>
+<p class="sub">美術班教師暨校友美展</p>
+<div class="btns">
+<a class="btn" id="reg" href="#" target="_blank" rel="noopener" aria-disabled="true">線上報名</a>
+<a class="btn alt" href="https://drive.google.com/file/d/1iali0dV1TUR8mdjmpBxhb2ymIGYT9mzy/view" target="_blank" rel="noopener">下載活動簡章（PDF）</a>
+</div>
+</div>
+<div class="facts">
+<div><b>展期</b><span>民國 116 年 4 月 17 日（六）至 5 月 7 日（五）</span></div>
+<div><b>開幕茶會</b><span>4 月 17 日（六）16:30，踩街活動前</span></div>
+<div><b>地點</b><span>中正國小「童真藝廊」</span></div>
+<div><b>徵件截止</b><span>116 年 2 月 14 日　歡迎第 1 至 38 屆校友與歷任教師</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="頁面導覽"><div class="wrap">
+<a href="#dates">重要時程</a><a href="#call">徵件資訊</a><a href="#vein">名額與評分</a><a href="#flow">審查流程</a><a href="#register">線上報名</a><a href="#support">借展與保障</a><a href="#contact">聯絡我們</a>
+</div></nav>
+
+<main>
+<section id="about"><div class="wrap">
+<h2>展覽緣起</h2>
+<p class="lead">美術班設立第 42 年、已有 38 屆畢業生。邀請校友帶作品回家，與在校師生、社區對話。</p>
+<div class="grid">
+<div class="card"><h3>慶祝一甲子</h3><p>凝聚歷屆校友向心力，展現美術班 42 年來的藝術教育成果。</p></div>
+<div class="card"><h3>搭起對話平臺</h3><p>讓校友、在校師生與社區彼此交流，傳承學校的藝術人文薪火。</p></div>
+<div class="card"><h3>啟發在校學弟妹</h3><p>專業校友作品返校展出，激發美術班學生的創作潛能與典範學習。</p></div>
+</div>
+<p class="note">承辦單位：輔導室美教組　協辦單位：教務處、總務處、美術班家長後援會、學生家長會</p>
+</div></section>
+
+<section id="dates"><div class="wrap">
+<h2>重要時程</h2>
+<p class="lead">以開幕日（116 年 4 月 17 日）往前推算，實際收件與公告日期以學校公告為準。</p>
+<ul class="tl">
+<li><b>開幕前約 4 個月</b>通過計畫、成立策展審查小組，發布徵件公告</li>
+<li class="key"><b>116 年 2 月 14 日</b>線上徵件報名截止</li>
+<li><b>開幕前約 2 個月</b>召開審查委員會，完成評選並公告入選名單</li>
+<li><b>開幕前 1 個月</b>開始實體收件（郵寄送達或親送）</li>
+<li><b>開幕前 2 週</b>童真藝廊展場佈置</li>
+<li class="key"><b>4 月 17 日（六）16:30</b>開幕茶會；展覽至 5 月 7 日（五）</li>
+<li><b>展期結束 1 週內</b>展品包裝，郵寄退件寄回，或現場簽收撤展</li>
+</ul>
+</div></section>
+
+<section id="call"><div class="wrap">
+<h2>徵件資訊</h2>
+<p class="lead">徵件對象：美術班第 1 屆至第 38 屆畢業校友，以及歷任教師。展出以校友作品優先，若有空間再邀請歷任教師提供大作。</p>
+<div class="grid">
+<div class="card"><h3>平面類</h3>
+<ul><li>油畫、水彩、水墨、版畫、書法、複合媒材、攝影等</li><li>裝框前最大尺寸：對開（或 20 號）</li><li>需自行裱框；特殊大作由審查委員會專案評估空間</li></ul></div>
+<div class="card"><h3>立體類</h3>
+<ul><li>雕塑、陶藝、工藝、立體複合媒材等</li><li>單件長、寬、高原則上各不超過 60 公分</li><li>重量不超過 15 公斤，且須能穩固放置於展臺</li></ul></div>
+<div class="card"><h3>展品容量</h3>
+<p class="big">40<small>件為上限</small></p>
+<p>平面至多 30 件、立體至多 10 件，實際數量由審查委員會依展品大小與場地彈性調配。</p></div>
+</div>
+</div></section>
+
+<section id="vein"><div class="wrap">
+<h2>脈：名額與評分</h2>
+<p class="lead">每位校友至多投件 2 件，以入選 1 件為原則，讓更多屆別的校友參與。</p>
+<div class="vein">
+<div class="ticks" id="ticks" aria-label="第 1 至 38 屆示意"></div>
+<div class="era" aria-label="世代名額配比（暫訂）">
+<div class="e1" style="flex:15"><b>16 件</b>早期　第 1–15 屆</div>
+<div class="e2" style="flex:13"><b>15 件</b>中期　第 16–28 屆</div>
+<div class="e3" style="flex:10"><b>9 件</b>近期　第 29–38 屆</div>
+</div>
+<p class="note">名額為暫訂配比，送件不足額則遞補。長條粗細僅示意各時期的屆數。</p>
+<h3 style="font:600 1.05rem var(--serif);margin-top:26px">評分標準</h3>
+<div class="score" role="img" aria-label="藝術與原創性 40%，展示適切性 30%，世代代表性 30%">
+<span style="flex:40;background:#14283D">藝術與原創性 40%</span><span style="flex:30;background:#1F6F78">展示適切性 30%</span><span style="flex:30;background:#8a6d1f">世代代表性 30%</span></div>
+<p class="note">藝術與原創性：表現手法、美感與原創風格。展示適切性：童真藝廊的空間載重、尺寸比例與展線動線。世代代表性：兼顧不同年代，避免集中於特定屆別。</p>
+</div>
+</div></section>
+
+<section id="flow"><div class="wrap">
+<h2>審查流程</h2>
+<p class="lead">兩階段審查，兼顧專業品質與歷屆廣度。</p>
+<div class="steps">
+<div class="card"><h3>第一階段　初審（線上／書面）</h3>
+<ul><li>填寫線上報名表</li><li>附作品高解析度數位圖檔 1～3 張（可多角度）</li><li>附作品說明（100 字內）與畢業屆別</li></ul></div>
+<div class="card"><h3>第二階段　複審（實體送件）</h3>
+<ul><li>初審名單公告後，由專人通知送交實體作品</li><li>可親送或郵寄寄達學校</li><li>平面作品由作者自行裱框，學校檢視裝框並規劃展場位置</li></ul></div>
+<div class="card"><h3>審查委員會（共 5 人）</h3>
+<ul><li>校長擔任召集人</li><li>校內美術專任教師代表 2 名</li><li>外聘藝術專家／退休美術班教師 1 名</li><li>籌委會代表 1 名</li></ul></div>
+</div>
+</div></section>
+
+<section id="register"><div class="wrap">
+<h2>線上報名</h2>
+<p class="lead">初審採線上報名，請備妥作品高解析度圖檔（1～3 張）、作品說明（100 字內）與畢業屆別。報名截止：116 年 2 月 14 日。</p>
+<div class="formbox"><iframe id="form" title="校友美展線上報名表單" loading="lazy">您的瀏覽器無法顯示表單，請改用下方連結。</iframe></div>
+<p class="note">表單顯示不完整或想用全螢幕填寫？<a id="formlink" target="_blank" rel="noopener">在新分頁開啟報名表單</a></p>
+</div></section>
+
+<section id="support"><div class="wrap">
+<h2>借展與保障</h2>
+<div class="grid">
+<div class="card"><h3>無償借展</h3><p>本展為公益校慶紀念活動，不支付作品租借費或展出鐘點費。</p></div>
+<div class="card"><h3>學校支持</h3><ul><li>入選作品退件寄回運費由學校全額補助（限台灣本島）</li><li>致贈參展校友「60 週年校慶感謝狀」與「校慶紀念禮品」各一份</li></ul></div>
+<div class="card"><h3>保險與維護</h3><ul><li>展期由學校統一投保「藝術品綜合保險」（火險、水漬、竊盜等）</li><li>展期派駐學生志工或教師定點巡查，並設置「請勿觸摸」警戒標示</li></ul></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>聯絡我們</h2>
+<p class="lead">參展有任何疑問，歡迎洽詢輔導室。</p>
+<div class="contact">
+<a href="tel:+88669272758,1240"><b>輔導室　洪主任</b><span>06-927-2758 分機 1240</span></a>
+<a href="tel:+88669272758,3101"><b>美教組　杜組長</b><span>06-927-2758 分機 3101</span></a>
+</div>
+</div></section>
+</main>
+
+<footer>澎湖縣馬公市中正國民小學 60 週年校慶籌備委員會</footer>
+
+<script>
+/* 填入線上報名表單網址後，「線上報名」按鈕即自動啟用 */
+var REGISTER_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeLwxzGixHMc2caUDDI_Iv8O46vGhBiV8uRmvmWcrDR2p9E5w/viewform";
+
+(function(){
+  var r=document.getElementById('reg');
+  if(REGISTER_URL){r.href=REGISTER_URL;r.removeAttribute('aria-disabled');}
+  else{r.textContent='報名表單即將公布';}
+  if(REGISTER_URL){
+    document.getElementById('form').src=REGISTER_URL+(REGISTER_URL.indexOf('?')<0?'?':'&')+'embedded=true';
+    document.getElementById('formlink').href=REGISTER_URL;
+  }else{
+    document.getElementById('register').style.display='none';
+    document.querySelector('nav a[href="#register"]').style.display='none';
+  }
+
+  // 38 屆示意長條：依屆別著色，高度漸增，象徵一代傳一代
+  var t=document.getElementById('ticks'),c=['#1F6F78','#5FA8A0','#C8A24A'];
+  for(var i=1;i<=38;i++){
+    var e=document.createElement('i');
+    e.style.background=c[i<=15?0:i<=28?1:2];
+    e.style.height=(30+i/38*70)+'%';
+    e.title='第 '+i+' 屆';
+    t.appendChild(e);
+  }
+
+  // 區塊導覽：在本頁內捲動，不改動網址
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  links.forEach(function(a){a.addEventListener('click',function(ev){
+    ev.preventDefault();
+    var s=document.querySelector(a.getAttribute('href'));
+    if(s)s.scrollIntoView({block:'start'});
+  });});
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){
+    var y=window.scrollY||document.body.scrollTop, cur=-1;
+    secs.forEach(function(s,i){if(s.getBoundingClientRect().top<90)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+  }
+  window.addEventListener('scroll',mark,{passive:true});mark();
+})();
+</script>
+</body>
+</html>
